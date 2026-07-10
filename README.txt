@@ -16,4 +16,4 @@ Jak nahrat na jinou platformu:
 Poznamka k formulari:
 Formular je napojen na Web3Forms pres access key primo v contact.html.
 Prijemce formulare se ridi nastavenim tohoto access key ve Web3Forms uctu.
-Viditelny testovaci e-mail v exportu je aktualne beres@aeris-solutions.eu.
+Kontaktní e-mail v exportu je obchod@jnknovak.cz.
