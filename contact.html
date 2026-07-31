@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://web3forms.com https://js.hcaptcha.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.google.com https://hcaptcha.com https://*.hcaptcha.com; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kontakt | Frekvenční měniče TECO</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=20260710-3">
+  <link rel="stylesheet" href="styles.css?v=20260731-1">
 </head>
 <body class="contact-page">
   <header class="site-header">
@@ -62,7 +64,7 @@
           <h2>Kde nás najdete</h2>
           <p class="section-lead">Kliknutím na mapu otevřete adresu JNK Novák s.r.o. přímo v Google Mapách.</p>
           <a class="map-preview" href="https://www.google.com/maps/search/?api=1&query=Kmochova%20555%2C%20280%2002%20Kol%C3%ADn%202" target="_blank" rel="noopener" aria-label="Otevřít JNK Novák s.r.o. v Google Mapách">
-            <iframe title="Mapa JNK Novák s.r.o." src="https://www.google.com/maps?q=Kmochova%20555%2C%20280%2002%20Kol%C3%ADn%202&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe title="Mapa JNK Novák s.r.o." src="https://www.google.com/maps?q=Kmochova%20555%2C%20280%2002%20Kol%C3%ADn%202&output=embed" loading="lazy" referrerpolicy="no-referrer"></iframe>
             <span>Otevřít v Google Mapách</span>
           </a>
         </div>
@@ -78,37 +80,39 @@
           </div>
         </div>
 
-        <form class="inquiry-form" id="inquiryForm" action="https://api.web3forms.com/submit" method="POST">
+        <form class="inquiry-form" id="inquiryForm" action="https://api.web3forms.com/submit" method="POST" accept-charset="UTF-8">
           <input type="hidden" name="access_key" value="610d23c6-c543-4c7b-b6f6-20e3cc6085df">
           <input type="hidden" name="from_name" value="TECO landing page">
           <input type="hidden" name="subject" value="Poptávka TECO z webu">
           <input type="hidden" name="replyto" value="">
           <input type="hidden" name="redirect" value="">
-          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
           <div class="form-row">
             <label>
               <span>Společnost</span>
-              <input type="text" name="company" placeholder="Společnost" autocomplete="organization" required>
+              <input type="text" name="company" placeholder="Společnost" autocomplete="organization" maxlength="120" required>
             </label>
             <label>
               <span>Jméno a příjmení</span>
-              <input type="text" name="name" placeholder="Jméno a příjmení" autocomplete="name" required>
+              <input type="text" name="name" placeholder="Jméno a příjmení" autocomplete="name" maxlength="100" required>
             </label>
           </div>
           <div class="form-row">
             <label>
               <span>Telefon</span>
-              <input type="tel" name="phone" placeholder="Telefon" autocomplete="tel" required>
+              <input type="tel" name="phone" placeholder="Telefon" autocomplete="tel" inputmode="tel" maxlength="30" required>
             </label>
             <label>
               <span>E-mail</span>
-              <input type="email" name="email" placeholder="E-mail" autocomplete="email" required>
+              <input type="email" name="email" placeholder="E-mail" autocomplete="email" maxlength="254" required>
             </label>
           </div>
           <label class="form-message">
             <span>Zpráva</span>
-            <textarea name="message" placeholder="Zpráva" rows="7" required></textarea>
+            <textarea name="message" placeholder="Zpráva" rows="7" maxlength="2000" required></textarea>
           </label>
+          <div class="h-captcha" data-captcha="true" data-lang="cs"></div>
+          <p class="form-privacy">Odesláním formuláře budou zadané údaje použity k vyřízení poptávky a technickému kontaktu. Přenos formuláře zajišťuje služba <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>. Do zprávy neuvádějte citlivé osobní údaje.</p>
           <button class="button form-submit" type="submit">Odeslat</button>
           <p class="form-note" id="formNote" aria-live="polite"></p>
         </form>
@@ -134,40 +138,7 @@
     </div>
   </footer>
 
-  <script>
-    const form = document.getElementById("inquiryForm");
-    const note = document.getElementById("formNote");
-    const params = new URLSearchParams(window.location.search);
-    const model = params.get("model");
-    const messageField = form.elements.message;
-
-    if (params.get("sent") === "1") {
-      note.textContent = "Děkujeme, poptávka byla odeslána.";
-    }
-
-    if (model && !messageField.value) {
-      messageField.value = `Dobrý den,\n\nmám zájem o frekvenční měnič TECO ${model}. Prosím kontaktujte mě ohledne výběru vhodného typu.\n\n`;
-    }
-
-    form.addEventListener("submit", (event) => {
-      if (!form.reportValidity()) {
-        event.preventDefault();
-        return;
-      }
-
-      const subjectModel = model ? ` TECO ${model}` : " TECO";
-      const redirectUrl = new URL(window.location.href);
-      redirectUrl.searchParams.set("sent", "1");
-      redirectUrl.hash = "poptavka";
-
-      form.elements.subject.value = `Poptávka${subjectModel} z webu`;
-      form.elements.replyto.value = form.elements.email.value || "";
-      form.elements.redirect.value = redirectUrl.toString();
-
-      const submitButton = form.querySelector('button[type="submit"]');
-      submitButton.disabled = true;
-      note.textContent = "Odesílám poptávku...";
-    });
-  </script>
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+  <script src="contact-form.js?v=20260731-1" defer></script>
 </body>
 </html>

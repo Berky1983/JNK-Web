@@ -1235,6 +1235,10 @@ a {
   gap: 24px;
 }
 
+.inquiry-form .hidden {
+  display: none !important;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1295,11 +1299,33 @@ a {
   content: none;
 }
 
+.h-captcha {
+  min-height: 78px;
+}
+
+.form-privacy {
+  max-width: 900px;
+  margin: -6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.form-privacy a {
+  color: var(--red);
+  font-weight: 750;
+}
+
 .form-note {
   min-height: 22px;
   margin: -8px 0 0;
   color: var(--muted);
   font-size: 14px;
+}
+
+.form-note[data-state="error"] {
+  color: var(--red);
+  font-weight: 700;
 }
 
 .cta-section {
